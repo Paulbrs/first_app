@@ -1,14 +1,15 @@
+import 'package:first_app/dice_roller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 const startAligment = Alignment.topLeft;
 const endAligment = Alignment.bottomRight;
 
 class GradientContainer extends StatelessWidget {
-  const GradientContainer({super.key, required this.colors});
-
+  const GradientContainer({super.key, required this.colors, required this.color1});
+  
+  final Color color1;
   final List<Color> colors;
-
-  void rollDice() {}
 
   @override
   Widget build(context) {
@@ -20,19 +21,27 @@ class GradientContainer extends StatelessWidget {
           end: endAligment,
         ),
       ),
-      child: Center(
-        child: Column(
-          children: [
-            Image.asset(
-              'assets/images/dice-1.png',
-              width: 200,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 50),
+            child: Text(
+              'Dice Roller '
+              'created by Paul',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: color1,
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            TextButton(
-              onPressed: rollDice,
-              child: const Text('Roll Dice'),
+          ),
+          const Expanded(
+            child: Center(
+              child: DiceRoller(),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
